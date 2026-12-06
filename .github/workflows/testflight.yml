@@ -21,6 +21,9 @@ jobs:
           curl -fsSL --retry 3 "${{ inputs.build_url }}" -o "$RUNNER_TEMP/ios.tgz"
           tar -xzf "$RUNNER_TEMP/ios.tgz" -C "$RUNNER_TEMP/sideland"
           rm "$RUNNER_TEMP/ios.tgz"
+          # The archive is made on Windows, which loses the executable flag of Unity's build scripts.
+          find "$RUNNER_TEMP/sideland" -name "*.sh" -exec chmod +x {} +
+          chmod +x "$RUNNER_TEMP/sideland/MapFileParser.sh" 2>/dev/null || true
           xcodebuild -version
 
       - name: API key
