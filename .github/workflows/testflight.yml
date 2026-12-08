@@ -16,9 +16,11 @@ jobs:
     timeout-minutes: 90
     steps:
       - name: Download Xcode project
+        env:
+          BUILD_TOKEN: ${{ secrets.BUILD_TOKEN }}
         run: |
           mkdir -p "$RUNNER_TEMP/sideland"
-          curl -fsSL --retry 3 "${{ inputs.build_url }}" -o "$RUNNER_TEMP/ios.tgz"
+          curl -fsSL --retry 3 -H "X-Build-Token: $BUILD_TOKEN" "${{ inputs.build_url }}" -o "$RUNNER_TEMP/ios.tgz"
           tar -xzf "$RUNNER_TEMP/ios.tgz" -C "$RUNNER_TEMP/sideland"
           rm "$RUNNER_TEMP/ios.tgz"
           # The archive is made on Windows, which loses the executable flag of Unity's build scripts.
